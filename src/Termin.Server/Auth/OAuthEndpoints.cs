@@ -59,11 +59,11 @@ public static class OAuthEndpoints
         app.MapGet("/.well-known/oauth-authorization-server/mcp", AuthServer);
         app.MapGet("/.well-known/openid-configuration", AuthServer);
 
-        app.MapPost("/register", Register).DisableAntiforgery();
-        app.MapGet("/authorize", AuthorizeGet);
-        app.MapPost("/authorize", AuthorizePost).DisableAntiforgery();
-        app.MapPost("/token", Token).DisableAntiforgery();
-        app.MapPost("/revoke", Revoke).DisableAntiforgery();
+        app.MapPost("/register", Register).DisableAntiforgery().RequireRateLimiting("oauth");
+        app.MapGet("/authorize", AuthorizeGet).RequireRateLimiting("oauth");
+        app.MapPost("/authorize", AuthorizePost).DisableAntiforgery().RequireRateLimiting("oauth");
+        app.MapPost("/token", Token).DisableAntiforgery().RequireRateLimiting("oauth");
+        app.MapPost("/revoke", Revoke).DisableAntiforgery().RequireRateLimiting("oauth");
     }
 
     // ------------------------------------------------------------------ registration
