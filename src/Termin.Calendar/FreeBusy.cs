@@ -60,9 +60,14 @@ public sealed record WorkingHours(HashSet<DayOfWeek> Days, TimeOnly From, TimeOn
 
     private static DayOfWeek Day(string s, string text) => s.Trim().ToLowerInvariant()[..Math.Min(2, s.Trim().Length)] switch
     {
-        "mo" => DayOfWeek.Monday, "tu" or "di" => DayOfWeek.Tuesday, "we" or "mi" => DayOfWeek.Wednesday,
-        "th" or "do" => DayOfWeek.Thursday, "fr" => DayOfWeek.Friday, "sa" => DayOfWeek.Saturday,
-        "su" or "so" => DayOfWeek.Sunday, _ => throw Bad(text),
+        "mo" => DayOfWeek.Monday,
+        "tu" or "di" => DayOfWeek.Tuesday,
+        "we" or "mi" => DayOfWeek.Wednesday,
+        "th" or "do" => DayOfWeek.Thursday,
+        "fr" => DayOfWeek.Friday,
+        "sa" => DayOfWeek.Saturday,
+        "su" or "so" => DayOfWeek.Sunday,
+        _ => throw Bad(text),
     };
 
     private static TerminException Bad(string text) => TerminException.Invalid(

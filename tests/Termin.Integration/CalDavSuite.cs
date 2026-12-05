@@ -57,8 +57,13 @@ public abstract class CalDavSuite<TServer>(TServer server) : IClassFixture<TServ
 
         var created = await Harness.Json(h.Service.CreateEventAsync(Account, cal, new NewEvent
         {
-            Summary = "Standup", Start = "2026-10-19T09:00:00", End = "2026-10-19T09:30:00", Timezone = Tz,
-            Rrule = "FREQ=WEEKLY;COUNT=6", Location = "Musterdorf", Reminders = [10],
+            Summary = "Standup",
+            Start = "2026-10-19T09:00:00",
+            End = "2026-10-19T09:30:00",
+            Timezone = Tz,
+            Rrule = "FREQ=WEEKLY;COUNT=6",
+            Location = "Musterdorf",
+            Reminders = [10],
         }, default));
         var uid = created.GetProperty("event").GetProperty("uid").GetString()!;
 
@@ -125,7 +130,9 @@ public abstract class CalDavSuite<TServer>(TServer server) : IClassFixture<TServ
         using var _h = h;
         var created = await Harness.Json(h.Service.CreateEventAsync(Account, cal, new NewEvent
         {
-            Summary = "Dentist", Start = "2026-10-20T15:00:00+02:00", End = "2026-10-20T16:00:00+02:00",
+            Summary = "Dentist",
+            Start = "2026-10-20T15:00:00+02:00",
+            End = "2026-10-20T16:00:00+02:00",
         }, default));
         var uid = created.GetProperty("event").GetProperty("uid").GetString()!;
         var etag1 = created.GetProperty("event").GetProperty("etag").GetString() ?? await FreshEtag(h, cal, uid);

@@ -119,8 +119,11 @@ public class CalendarTests
     {
         var cal = EventWriter.BuildEvent(new NewEvent
         {
-            Summary = "Elterngespräch", Start = "2026-10-14T09:00:00+02:00", End = "2026-10-14T09:30:00+02:00",
-            Rrule = "RRULE:FREQ=WEEKLY;COUNT=3", Reminders = [15],
+            Summary = "Elterngespräch",
+            Start = "2026-10-14T09:00:00+02:00",
+            End = "2026-10-14T09:30:00+02:00",
+            Rrule = "RRULE:FREQ=WEEKLY;COUNT=3",
+            Reminders = [15],
         }, Zurich, out var uid);
         var text = Ics.Serialize(cal);
         Assert.True(Guid.TryParse(uid, out _));

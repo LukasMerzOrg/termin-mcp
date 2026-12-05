@@ -412,7 +412,7 @@ public sealed partial class CalDavClient
     {
         var current = url;
         var attempts = 0;
-        for (var hop = 0; ; )
+        for (var hop = 0; ;)
         {
             var request = factory();
             request.RequestUri = current;

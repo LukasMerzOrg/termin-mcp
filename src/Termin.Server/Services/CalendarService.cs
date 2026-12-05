@@ -433,10 +433,22 @@ public sealed class CalendarService(
             var detail = BuildDetail(cal, recurrenceId, calendarId, etag, false, false);
             return new EventDto
             {
-                Uid = detail.Uid, RecurrenceId = detail.RecurrenceId, Calendar = detail.Calendar, Summary = detail.Summary,
-                Start = detail.Start, End = detail.End, Date = detail.Date, StartDate = detail.StartDate, EndDate = detail.EndDate,
-                AllDay = detail.AllDay, Tz = detail.Tz, Floating = detail.Floating, Location = detail.Location,
-                Recurring = detail.Recurring, Status = detail.Status, Etag = etag,
+                Uid = detail.Uid,
+                RecurrenceId = detail.RecurrenceId,
+                Calendar = detail.Calendar,
+                Summary = detail.Summary,
+                Start = detail.Start,
+                End = detail.End,
+                Date = detail.Date,
+                StartDate = detail.StartDate,
+                EndDate = detail.EndDate,
+                AllDay = detail.AllDay,
+                Tz = detail.Tz,
+                Floating = detail.Floating,
+                Location = detail.Location,
+                Recurring = detail.Recurring,
+                Status = detail.Status,
+                Etag = etag,
             };
         }
         var master = Ics.Master(cal)!;

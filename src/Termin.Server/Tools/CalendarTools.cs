@@ -93,9 +93,18 @@ public sealed class CalendarTools(CalendarService service, ToolRunner runner)
         CancellationToken ct = default) =>
         runner.Run("create_event", account, true, () => service.CreateEventAsync(account, calendar, new NewEvent
         {
-            Summary = summary, Start = start, End = end, AllDayDate = all_day_date, AllDayEndDate = all_day_end_date,
-            Timezone = timezone, Location = location, Description = description, Rrule = rrule,
-            Reminders = reminders?.ToList(), Status = status, Transparency = transparency,
+            Summary = summary,
+            Start = start,
+            End = end,
+            AllDayDate = all_day_date,
+            AllDayEndDate = all_day_end_date,
+            Timezone = timezone,
+            Location = location,
+            Description = description,
+            Rrule = rrule,
+            Reminders = reminders?.ToList(),
+            Status = status,
+            Transparency = transparency,
         }, ct));
 
     [McpServerTool(Name = "update_event", Title = "Update event", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false)]
@@ -152,6 +161,12 @@ public sealed class CalendarTools(CalendarService service, ToolRunner runner)
         CancellationToken ct = default) =>
         runner.Run("upsert_todo", account, true, () => service.UpsertTodoAsync(account, calendar, uid, etag, new TodoInput
         {
-            Summary = summary, Due = due, DueDate = due_date, Status = status, Description = description, Priority = priority, Timezone = timezone,
+            Summary = summary,
+            Due = due,
+            DueDate = due_date,
+            Status = status,
+            Description = description,
+            Priority = priority,
+            Timezone = timezone,
         }, ct));
 }
