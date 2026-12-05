@@ -89,6 +89,27 @@ public sealed class ContractTests : IClassFixture<ContractTests.Server>
         Assert.Equal(HttpStatusCode.Created, good.StatusCode);
     }
 
+    [Theory]
+    [InlineData("/register")]
+    [InlineData("/token")]
+    [InlineData("/revoke")]
+    public async Task Oauth_endpoints_are_rate_limited_per_ip(string path)
+    {
+        using var isolated = _server.WithWebHostBuilder(_ => { });
+        var http = isolated.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://termin.test") });
+        HttpContent Body() => path == "/register"
+            ? JsonContent.Create(new { redirect_uris = new[] { "https://evil.example/cb" } })
+            : new FormUrlEncodedContent(new Dictionary<string, string> { ["token"] = "x" });
+
+        var statuses = new List<HttpStatusCode>();
+        for (var i = 0; i < 31; i++)
+            statuses.Add((await http.PostAsync(path, Body())).StatusCode);
+
+        Assert.DoesNotContain(HttpStatusCode.TooManyRequests, statuses.Take(30));
+        Assert.Equal(HttpStatusCode.TooManyRequests, statuses[30]);
+        Assert.Equal(HttpStatusCode.OK, (await http.GetAsync("/.well-known/oauth-authorization-server")).StatusCode);
+    }
+
     [Fact]
     public async Task Full_oauth_flow_then_mcp_tools()
     {
