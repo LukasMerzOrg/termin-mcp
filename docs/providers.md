@@ -9,10 +9,12 @@ Provider quirks are handled through profile flags, never through checks for a pr
 | Nextcloud | `https://cloud.example.com/remote.php/dav` | App password (Settings → Security → Devices & sessions) | Skips REPORT entries without `calendar-data` (trash bin). Tested in CI. |
 | Radicale | `https://dav.example.com/` | User password | Older versions ignore `<expand>`. Termin expands client-side whenever a response still carries an RRULE. Tested in CI. |
 | Baïkal | `https://dav.example.com/dav.php/` | User password (Basic auth must be enabled in Baïkal's admin settings) | Tested in CI. |
-| Fastmail | `https://caldav.fastmail.com/` | App password with CalDAV access | Strict about VTIMEZONE, so Termin always embeds it. |
-| iCloud | `https://caldav.icloud.com/` | App-specific password from [appleid.apple.com](https://appleid.apple.com) | Partitioned hosts (`pXX-caldav.icloud.com`). Termin follows the principal redirect to `*.icloud.com` only. |
+| Fastmail (**beta**) | `https://caldav.fastmail.com/` | App password with CalDAV access | Strict about VTIMEZONE, so Termin always embeds it. Not yet release-verified against a real account. |
+| iCloud (**beta**) | `https://caldav.icloud.com/` | App-specific password from [appleid.apple.com](https://appleid.apple.com) | Partitioned hosts (`pXX-caldav.icloud.com`). Termin follows the principal redirect to `*.icloud.com` only. Not yet release-verified against a real account. |
 | Google | — | — | Planned for v1.1: CalDAV access to Google needs OAuth, not a password. |
 | Any other CalDAV server | its DAV URL | its password | `generic` profile |
+
+Beta profiles are implemented and unit-tested, but haven't yet passed the manual release check against a live account. Please open an issue if something doesn't work.
 
 ## Notes
 

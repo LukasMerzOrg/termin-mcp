@@ -50,11 +50,20 @@ var yaml = YamlConfig.Load(options.ConfigPath);
 if (yaml.DefaultTimezone is not null && Environment.GetEnvironmentVariable("TERMIN_DEFAULT_TZ") is null)
     options = new TerminOptions
     {
-        PublicUrl = options.PublicUrl, SecretKey = options.SecretKey, AdminPasswordHash = options.AdminPasswordHash,
-        StaticToken = options.StaticToken, DefaultTimeZone = yaml.DefaultTimezone, DatabasePath = options.DatabasePath,
-        ConfigPath = options.ConfigPath, Dev = options.Dev, Metrics = options.Metrics, ForceClientExpand = options.ForceClientExpand,
-        RateLimitPerMinute = options.RateLimitPerMinute, ExtraRedirectHosts = options.ExtraRedirectHosts,
-        AllowedOrigins = options.AllowedOrigins, OidcIssuer = options.OidcIssuer,
+        PublicUrl = options.PublicUrl,
+        SecretKey = options.SecretKey,
+        AdminPasswordHash = options.AdminPasswordHash,
+        StaticToken = options.StaticToken,
+        DefaultTimeZone = yaml.DefaultTimezone,
+        DatabasePath = options.DatabasePath,
+        ConfigPath = options.ConfigPath,
+        Dev = options.Dev,
+        Metrics = options.Metrics,
+        ForceClientExpand = options.ForceClientExpand,
+        RateLimitPerMinute = options.RateLimitPerMinute,
+        ExtraRedirectHosts = options.ExtraRedirectHosts,
+        AllowedOrigins = options.AllowedOrigins,
+        OidcIssuer = options.OidcIssuer,
     };
 
 builder.WebHost.ConfigureKestrel(k => k.AddServerHeader = false);

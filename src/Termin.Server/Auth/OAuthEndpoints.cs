@@ -140,7 +140,10 @@ public static class OAuthEndpoints
         var state = Get("state");
         IResult Fail(string error, string description) => Results.Redirect(AppendQuery(redirectUri, new()
         {
-            ["error"] = error, ["error_description"] = description, ["state"] = state, ["iss"] = options.Issuer,
+            ["error"] = error,
+            ["error_description"] = description,
+            ["state"] = state,
+            ["iss"] = options.Issuer,
         }));
 
         if (Get("response_type") != "code") return (null, Fail("unsupported_response_type", "Only response_type=code is supported."));
@@ -173,7 +176,10 @@ public static class OAuthEndpoints
         if (form["action"] == "deny")
             return Results.Redirect(AppendQuery(req!.RedirectUri, new()
             {
-                ["error"] = "access_denied", ["error_description"] = "The user denied access.", ["state"] = req.State, ["iss"] = options.Issuer,
+                ["error"] = "access_denied",
+                ["error_description"] = "The user denied access.",
+                ["state"] = req.State,
+                ["iss"] = options.Issuer,
             }));
 
         var ip = ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown";
@@ -251,30 +257,30 @@ public static class OAuthEndpoints
         switch (Get("grant_type"))
         {
             case "authorization_code":
-            {
-                var code = Get("code");
-                var verifier = Get("code_verifier");
-                var redirect = Get("redirect_uri");
-                if (code is null || verifier is null) return TokenError("invalid_request", "code and code_verifier are required.");
-                var grant = store.ConsumeCode(code);
-                if (grant is null || grant.ClientId != clientId) return TokenError("invalid_grant", "The code is invalid, expired or already used.");
-                if (redirect is not null && redirect != grant.RedirectUri) return TokenError("invalid_grant", "redirect_uri does not match.");
-                if (!Tokens.VerifyPkce(verifier, grant.CodeChallenge)) return TokenError("invalid_grant", "PKCE verification failed.");
-                var resource = Get("resource");
-                if (resource is not null && resource.TrimEnd('/') != options.ResourceUrl && resource.TrimEnd('/') != options.Issuer)
-                    return TokenError("invalid_target", "Unknown resource.");
-                var issued = store.IssueTokens(clientId, grant.Scope, grant.Resource ?? options.ResourceUrl, grant.Subject);
-                return TokenResponse(issued);
-            }
+                {
+                    var code = Get("code");
+                    var verifier = Get("code_verifier");
+                    var redirect = Get("redirect_uri");
+                    if (code is null || verifier is null) return TokenError("invalid_request", "code and code_verifier are required.");
+                    var grant = store.ConsumeCode(code);
+                    if (grant is null || grant.ClientId != clientId) return TokenError("invalid_grant", "The code is invalid, expired or already used.");
+                    if (redirect is not null && redirect != grant.RedirectUri) return TokenError("invalid_grant", "redirect_uri does not match.");
+                    if (!Tokens.VerifyPkce(verifier, grant.CodeChallenge)) return TokenError("invalid_grant", "PKCE verification failed.");
+                    var resource = Get("resource");
+                    if (resource is not null && resource.TrimEnd('/') != options.ResourceUrl && resource.TrimEnd('/') != options.Issuer)
+                        return TokenError("invalid_target", "Unknown resource.");
+                    var issued = store.IssueTokens(clientId, grant.Scope, grant.Resource ?? options.ResourceUrl, grant.Subject);
+                    return TokenResponse(issued);
+                }
             case "refresh_token":
-            {
-                var refresh = Get("refresh_token");
-                if (refresh is null) return TokenError("invalid_request", "refresh_token is required.");
-                var (outcome, issued) = store.Refresh(refresh, clientId, Get("scope"));
-                if (outcome == OAuthStore.RefreshOutcome.Reused)
-                    lf.CreateLogger("Termin.OAuth").LogWarning("Refresh token reuse detected for client {ClientId}; token family revoked.", clientId);
-                return issued is null ? TokenError("invalid_grant", "The refresh token is invalid or expired.") : TokenResponse(issued);
-            }
+                {
+                    var refresh = Get("refresh_token");
+                    if (refresh is null) return TokenError("invalid_request", "refresh_token is required.");
+                    var (outcome, issued) = store.Refresh(refresh, clientId, Get("scope"));
+                    if (outcome == OAuthStore.RefreshOutcome.Reused)
+                        lf.CreateLogger("Termin.OAuth").LogWarning("Refresh token reuse detected for client {ClientId}; token family revoked.", clientId);
+                    return issued is null ? TokenError("invalid_grant", "The refresh token is invalid or expired.") : TokenResponse(issued);
+                }
             default:
                 return TokenError("unsupported_grant_type", "Use authorization_code or refresh_token.");
         }
