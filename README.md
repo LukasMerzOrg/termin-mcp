@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![.NET 9](https://img.shields.io/badge/.NET-9-512BD4)
 
+![Termin: Claude to Termin to your CalDAV calendars](docs/assets/social-preview.png)
+
 Termin is a self-hosted [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude (claude.ai web and mobile, Claude Desktop, Claude Code) read and write access to your own CalDAV calendars. It runs as a single container behind your reverse proxy, acts as its own OAuth 2.1 authorization server so it plugs into claude.ai as a custom connector without Keycloak or Authentik, and keeps your CalDAV credentials encrypted on your hardware. Claude only ever holds a short-lived Termin token. *Termin* is German for "appointment".
 
 ## Features

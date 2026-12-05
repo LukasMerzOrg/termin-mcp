@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#16213a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e6b"/>
+      <stop offset="1" stop-color="#e86a4a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <style>
+      text { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "Cascadia Code", "Consolas", "SFMono-Regular", monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#accent)"/>
+
+  <!-- calendar mark -->
+  <g transform="translate(96 104)">
+    <rect x="0" y="14" width="132" height="124" rx="22" fill="#1e2a47" stroke="#33446b" stroke-width="2"/>
+    <path d="M0 36a22 22 0 0 1 22-22h88a22 22 0 0 1 22 22v14H0z" fill="url(#accent)"/>
+    <rect x="30" y="0" width="12" height="30" rx="6" fill="#e8edf7"/>
+    <rect x="90" y="0" width="12" height="30" rx="6" fill="#e8edf7"/>
+    <g fill="#3a4b75">
+      <rect x="18" y="66" width="20" height="16" rx="4"/><rect x="45" y="66" width="20" height="16" rx="4"/>
+      <rect x="72" y="66" width="20" height="16" rx="4"/><rect x="99" y="66" width="20" height="16" rx="4"/>
+      <rect x="18" y="92" width="20" height="16" rx="4"/><rect x="72" y="92" width="20" height="16" rx="4"/>
+      <rect x="99" y="92" width="20" height="16" rx="4"/>
+      <rect x="18" y="114" width="20" height="12" rx="4"/><rect x="45" y="114" width="20" height="12" rx="4"/>
+    </g>
+    <rect x="45" y="92" width="20" height="16" rx="4" fill="#f59e6b"/>
+  </g>
+
+  <text x="96" y="352" font-size="104" font-weight="700" fill="#f3f6fc" letter-spacing="-2">Termin</text>
+  <text x="100" y="410" font-size="32" fill="#aeb9d1">Self-hosted MCP server that gives Claude</text>
+  <text x="100" y="452" font-size="32" fill="#aeb9d1">secure read/write access to your CalDAV calendars</text>
+
+  <!-- chips -->
+  <g font-size="20" font-weight="600">
+    <g transform="translate(100 508)">
+      <rect width="190" height="44" rx="22" fill="#1e2a47" stroke="#33446b"/>
+      <text x="95" y="29" text-anchor="middle" fill="#dbe3f3">OAuth 2.1 + PKCE</text>
+    </g>
+    <g transform="translate(304 508)">
+      <rect width="150" height="44" rx="22" fill="#1e2a47" stroke="#33446b"/>
+      <text x="75" y="29" text-anchor="middle" fill="#dbe3f3">AES-256-GCM</text>
+    </g>
+    <g transform="translate(468 508)">
+      <rect width="104" height="44" rx="22" fill="#1e2a47" stroke="#33446b"/>
+      <text x="52" y="29" text-anchor="middle" fill="#dbe3f3">.NET 9</text>
+    </g>
+    <g transform="translate(586 508)">
+      <rect width="108" height="44" rx="22" fill="#1e2a47" stroke="#33446b"/>
+      <text x="54" y="29" text-anchor="middle" fill="#dbe3f3">Docker</text>
+    </g>
+  </g>
+
+  <!-- flow -->
+  <g transform="translate(860 120)">
+    <g>
+      <rect width="320" height="84" rx="16" fill="#1e2a47" stroke="#33446b" stroke-width="2"/>
+      <text x="28" y="38" font-size="24" font-weight="600" fill="#f3f6fc">Claude</text>
+      <text x="28" y="64" font-size="17" fill="#8e9bb8">claude.ai · Desktop · Code</text>
+    </g>
+    <g stroke="#f59e6b" stroke-width="3" fill="none">
+      <path d="M160 92v52"/><path d="M150 132l10 12 10-12"/>
+    </g>
+    <text x="180" y="124" font-size="16" fill="#8e9bb8" class="mono">MCP · OAuth bearer</text>
+
+    <g transform="translate(0 152)">
+      <rect width="320" height="96" rx="16" fill="#25335a" stroke="url(#accent)" stroke-width="3"/>
+      <text x="28" y="42" font-size="26" font-weight="700" fill="#f3f6fc">Termin</text>
+      <text x="28" y="72" font-size="17" fill="#aeb9d1">10 tools · ETag-safe writes · audit</text>
+    </g>
+    <g stroke="#f59e6b" stroke-width="3" fill="none">
+      <path d="M160 256v52"/><path d="M150 296l10 12 10-12"/>
+    </g>
+    <text x="180" y="288" font-size="16" fill="#8e9bb8" class="mono">CalDAV · RFC 4791</text>
+
+    <g transform="translate(0 316)">
+      <rect width="320" height="84" rx="16" fill="#1e2a47" stroke="#33446b" stroke-width="2"/>
+      <text x="28" y="38" font-size="24" font-weight="600" fill="#f3f6fc">Your calendars</text>
+      <text x="28" y="64" font-size="17" fill="#8e9bb8">Nextcloud · Radicale · Baïkal · …</text>
+    </g>
+  </g>
+</svg>
